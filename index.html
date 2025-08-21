@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitos y Verdades: Suplementación Herbal en el Embarazo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #F9FAFB, #E5E7EB);
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .llm-response {
+            background-color: #f0f9ff;
+            border-left: 4px solid #3357FF;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.375rem;
+        }
+    </style>
+</head>
+<body class="gradient-bg text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-[#FF5733] uppercase tracking-wider">Hierbas y Embarazo</h1>
+            <p class="text-xl md:text-2xl font-bold text-gray-700 mt-2">Mitos y Verdades sobre una Práctica Común</p>
+            <p class="max-w-3xl mx-auto mt-4 text-gray-600">La creencia de que "natural" es sinónimo de "seguro" es uno de los mitos más peligrosos durante la gestación. Esta guía visual desglosa la evidencia para una toma de decisiones informada.</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div class="card md:col-span-2 lg:col-span-3">
+                <h2 class="text-2xl font-bold text-[#3357FF] mb-4">La Gran Diferencia: Suplementos Esenciales vs. Herbales</h2>
+                <p class="mb-6 text-gray-600">No todos los suplementos son iguales. Es vital distinguir entre los nutrientes con respaldo científico, que son estándar en el cuidado prenatal, y los productos herbales, cuya evidencia es a menudo limitada o inexistente.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border-2 border-[#33FF57] p-4 rounded-lg bg-green-50">
+                        <h3 class="text-xl font-bold text-green-800 flex items-center"><span class="text-3xl mr-3">💊</span>Esenciales</h3>
+                        <p class="mt-2 text-green-700">Respaldados por décadas de investigación y recomendados por la OMS para prevenir deficiencias y proteger el desarrollo fetal.</p>
+                        <ul class="mt-4 space-y-2 font-semibold">
+                            <li>✔️ Ácido Fólico: Previene defectos del tubo neural.</li>
+                            <li>✔️ Hierro: Combate la anemia materna.</li>
+                            <li>✔️ Yodo: Crucial para el desarrollo neurológico.</li>
+                        </ul>
+                    </div>
+                    <div class="border-2 border-[#FF33A1] p-4 rounded-lg bg-pink-50">
+                        <h3 class="text-xl font-bold text-pink-800 flex items-center"><span class="text-3xl mr-3">🌿</span>Herbales</h3>
+                        <p class="mt-2 text-pink-700">Generalmente sin regulación estricta, con potencia y pureza variables. Su seguridad y eficacia rara vez están comprobadas en el embarazo.</p>
+                         <ul class="mt-4 space-y-2 font-semibold">
+                            <li>⚠️ Jengibre: Útil para náuseas, con precauciones.</li>
+                            <li>❓ Hoja de Frambuesa: Evidencia mixta y controversial.</li>
+                            <li>❌ Ruda y Poleo: Peligrosos, con riesgo abortivo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card lg:col-span-2">
+                <h2 class="text-2xl font-bold text-[#A133FF] mb-4">Nivel de Evidencia y Riesgo</h2>
+                <p class="mb-6 text-gray-600">La seguridad de las hierbas durante el embarazo varía drásticamente. Este gráfico compara diferentes hierbas según la fortaleza de la evidencia científica sobre su seguridad y su recomendación clínica general.</p>
+                <div class="chart-container">
+                    <canvas id="riskChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                 <h2 class="text-2xl font-bold text-[#FF5733] mb-4">El Factor Clave: Dosis</h2>
+                 <p class="mb-6 text-gray-600">La diferencia entre un condimento y un medicamento está en la concentración. Lo que es seguro en la cocina puede ser peligroso en dosis medicinales.</p>
+                 <div class="space-y-4">
+                    <div class="flex items-start">
+                        <span class="text-4xl mr-4">🌶️</span>
+                        <div>
+                            <h3 class="font-bold text-lg">Uso Culinario</h3>
+                            <p class="text-gray-600">Pequeñas cantidades (ej. romero en una salsa). Generalmente considerado seguro.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-4xl mr-4">🍵</span>
+                        <div>
+                            <h3 class="font-bold text-lg">Uso Medicinal</h3>
+                            <p class="text-gray-600">Dosis concentradas (tés, cápsulas, tinturas). Potencialmente riesgoso por sus efectos farmacológicos.</p>
+                        </div>
+                    </div>
+                 </div>
+                 <div class="mt-6 p-4 bg-red-100 border-l-4 border-red-500 text-red-700 rounded-r-lg">
+                    <p class="font-bold">¡Alerta de Regulación!</p>
+                    <p>La falta de supervisión de la FDA significa que la potencia y pureza de los suplementos herbales puede variar enormemente, creando un riesgo impredecible.</p>
+                </div>
+            </div>
+
+            <div class="card md:col-span-2 lg:col-span-3">
+                <h2 class="text-2xl font-bold text-[#33FF57] mb-4">Riesgos Específicos por Planta: Más Allá de los Mitos</h2>
+                <p class="mb-6 text-gray-600">Conoce los riesgos potenciales de algunas de las hierbas más comunes o discutidas durante el embarazo. Es crucial entender que "natural" no es sinónimo de "seguro" y que cada planta tiene sus propias propiedades y precauciones.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-300">
+                        <h3 class="text-xl font-bold text-yellow-800 mb-2">🌿 Jengibre</h3>
+                        <p class="text-sm text-gray-700 mb-2">Útil para náuseas, pero con dosis limitada.</p>
+                        <p class="text-sm font-semibold text-red-600">⚠️ Riesgo: Efecto anticoagulante; puede aumentar el riesgo de sangrado, especialmente cerca del parto.</p>
+                    </div>
+
+                    <div class="p-4 bg-orange-50 rounded-lg border border-orange-300">
+                        <h3 class="text-xl font-bold text-orange-800 mb-2">🌿 Hoja de Frambuesa Roja</h3>
+                        <p class="text-sm text-gray-700 mb-2">Popular para "facilitar el parto".</p>
+                        <p class="text-sm font-semibold text-red-600">⚠️ Riesgo: Evidencia mixta y preocupante en animales (duración de gestación, efectos a largo plazo en la descendencia). Evitar en el primer trimestre.</p>
+                    </div>
+
+                    <div class="p-4 bg-red-50 rounded-lg border border-red-300">
+                        <h3 class="text-xl font-bold text-red-800 mb-2">🌿 Ruda / Poleo / Sábila (Oral)</h3>
+                        <p class="text-sm text-gray-700 mb-2">Utilizadas tradicionalmente como abortivos.</p>
+                        <p class="text-sm font-semibold text-red-600">❌ Riesgo: Potente efecto abortivo, estimulación uterina, hemorragias, malformaciones fetales (ruda). Estrictamente contraindicados.</p>
+                    </div>
+
+                    <div class="p-4 bg-red-50 rounded-lg border border-red-300">
+                        <h3 class="text-xl font-bold text-red-800 mb-2">🌿 Angélica China / Cohosh Azul</h3>
+                        <p class="text-sm text-gray-700 mb-2">Tradicionalmente usadas para problemas femeninos.</p>
+                        <p class="text-sm font-semibold text-red-600">❌ Riesgo: Estimulación uterina; pueden inducir contracciones y parto prematuro. Estrictamente contraindicados.</p>
+                    </div>
+
+                    <div class="p-4 bg-blue-50 rounded-lg border border-blue-300">
+                        <h3 class="text-xl font-bold text-blue-800 mb-2">🌿 Hierba de San Juan</h3>
+                        <p class="text-sm text-gray-700 mb-2">Usada para el ánimo y la depresión.</p>
+                        <p class="text-sm font-semibold text-red-600">⚠️ Riesgo: Potenciales interacciones medicamentosas (antidepresivos, anticonceptivos), fotosensibilidad, falta de datos de seguridad en el feto. No recomendado.</p>
+                    </div>
+
+                    <div class="p-4 bg-purple-50 rounded-lg border border-purple-300">
+                        <h3 class="text-xl font-bold text-purple-800 mb-2">🌿 Ginkgo Biloba</h3>
+                        <p class="text-sm text-gray-700 mb-2">Promovido para la memoria y circulación.</p>
+                        <p class="text-sm font-semibold text-red-600">⚠️ Riesgo: Propiedades anticoagulantes; aumenta el riesgo de sangrado, especialmente durante el parto. No recomendado.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card md:col-span-2 lg:col-span-3">
+                <h2 class="text-2xl font-bold text-[#A133FF] mb-4">Pregunta al Experto ✨</h2>
+                <p class="mb-4 text-gray-600">¿Tienes alguna pregunta general sobre la seguridad de las hierbas en el embarazo? Escribe aquí tu consulta y la IA de Gemini te proporcionará información general. Recuerda, esta herramienta no reemplaza el consejo médico.</p>
+                <textarea id="userQuestion" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#A133FF] focus:border-transparent resize-y min-h-[80px]" placeholder="Ej: ¿Es seguro tomar té de manzanilla?"></textarea>
+                <button id="askExpertBtn" class="mt-4 px-6 py-3 bg-[#3357FF] text-white font-bold rounded-lg hover:bg-[#2a4acb] transition duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#3357FF] focus:ring-opacity-50">
+                    Preguntar a Gemini ✨
+                </button>
+                <div id="loadingIndicator" class="hidden mt-4 text-center text-gray-600">Cargando respuesta...</div>
+                <div id="llmResponse" class="llm-response hidden"></div>
+            </div>
+
+            <div class="card flex flex-col items-center justify-center text-center bg-[#3357FF] text-white lg:col-span-3">
+                 <span class="text-6xl mb-4">👩‍⚕️</span>
+                 <h2 class="text-3xl font-black uppercase">La Regla de Oro</h2>
+                 <p class="mt-4 text-lg">La autoinvestigación es útil, pero nunca reemplaza el consejo experto.</p>
+                 <p class="mt-2 font-bold text-xl p-3 bg-white text-[#3357FF] rounded-lg">Consulta siempre a tu médico o partera antes de tomar cualquier suplemento herbal.</p>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        // Esta función se asegura de que el DOM esté completamente cargado antes de ejecutar el script.
+        window.onload = function() {
+            const wrapLabel = (label) => {
+                const maxLength = 16;
+                if (label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                }
+                return label;
+            };
+
+            const riskChartCtx = document.getElementById('riskChart') ? document.getElementById('riskChart').getContext('2d') : null;
+            if (riskChartCtx) {
+                new Chart(riskChartCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Ácido Fólico', 'Hierro', 'Jengibre', 'Hoja de Frambuesa', 'Manzanilla (Medicinal)', 'Ginkgo Biloba', 'Hierba de San Juan', 'Ruda / Poleo'].map(wrapLabel),
+                        datasets: [{
+                            label: 'Nivel de Seguridad Percibido (Mayor es Mejor)',
+                            data: [10, 9.5, 7, 4, 3, 2.5, 2, 1],
+                            backgroundColor: [
+                                '#33FF57',
+                                '#33FF57',
+                                '#FFC300',
+                                '#FF5733',
+                                '#C70039',
+                                '#900C3F',
+                                '#6A0572',
+                                '#470054'
+                            ],
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                max: 10,
+                                title: {
+                                    display: true,
+                                    text: 'Bajo Riesgo <-----> Alto Riesgo'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: tooltipTitleCallback
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+
+            const gingerChartCtx = document.getElementById('gingerChart') ? document.getElementById('gingerChart').getContext('2d') : null;
+            if (gingerChartCtx) {
+                new Chart(gingerChartCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Alivio de Náuseas', 'Otros Usos / No Usar'],
+                        datasets: [{
+                            label: 'Uso Principal',
+                            data: [85, 15],
+                            backgroundColor: [
+                                '#33FF57',
+                                '#E5E7EB'
+                            ],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: tooltipTitleCallback
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            document.getElementById('askExpertBtn').addEventListener('click', async () => {
+                const userQuestion = document.getElementById('userQuestion').value;
+                const llmResponseDiv = document.getElementById('llmResponse');
+                const loadingIndicator = document.getElementById('loadingIndicator');
+
+                if (!userQuestion.trim()) {
+                    llmResponseDiv.innerHTML = '<p class="text-red-600">Por favor, escribe tu pregunta.</p>';
+                    llmResponseDiv.classList.remove('hidden');
+                    return;
+                }
+
+                loadingIndicator.classList.remove('hidden');
+                llmResponseDiv.classList.add('hidden');
+                llmResponseDiv.innerHTML = '';
+
+                let chatHistory = [];
+                chatHistory.push({ role: "user", parts: [{ text: `Actúa como una fuente de información general y cautelosa sobre el uso de hierbas durante el embarazo. Siempre enfatiza la importancia de consultar a un médico o profesional de la salud antes de tomar cualquier suplemento. Responde a la siguiente pregunta: ${userQuestion}` }] });
+
+                const payload = { contents: chatHistory };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                let retries = 0;
+                const maxRetries = 3;
+                const baseDelay = 1000;
+
+                while (retries < maxRetries) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            if (response.status === 429) {
+                                const delay = baseDelay * Math.pow(2, retries) + Math.random() * 500;
+                                retries++;
+                                await new Promise(res => setTimeout(res, delay));
+                                continue;
+                            } else {
+                                throw new Error(`Error HTTP: ${response.status}`);
+                            }
+                        }
+
+                        const result = await response.json();
+                        if (result.candidates && result.candidates.length > 0 &&
+                            result.candidates[0].content && result.candidates[0].content.parts &&
+                            result.candidates[0].content.parts.length > 0) {
+                            const text = result.candidates[0].content.parts[0].text;
+                            llmResponseDiv.innerHTML = `<p>${text}</p>`;
+                            llmResponseDiv.classList.remove('hidden');
+                        } else {
+                            llmResponseDiv.innerHTML = '<p class="text-red-600">No se pudo obtener una respuesta. Por favor, inténtalo de nuevo.</p>';
+                            llmResponseDiv.classList.remove('hidden');
+                        }
+                        break;
+                    } catch (error) {
+                        console.error('Error al llamar a la API de Gemini:', error);
+                        if (retries === maxRetries - 1) {
+                            llmResponseDiv.innerHTML = `<p class="text-red-600">Hubo un error al obtener la respuesta: ${error.message}. Por favor, inténtalo más tarde.</p>`;
+                            llmResponseDiv.classList.remove('hidden');
+                        }
+                        retries++;
+                    } finally {
+                        loadingIndicator.classList.add('hidden');
+                    }
+                }
+            });
+        }; // Cierre de window.onload
+    </script>
+</body>
+</html>
